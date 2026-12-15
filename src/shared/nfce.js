@@ -84,6 +84,14 @@
     return d ? `${d}/${m}/${y}` : '';
   }
 
+  const WEEKDAYS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+
+  /** "2026-10-01" → "quinta" (UTC, sem deslocamento de fuso). */
+  function weekdayBR(iso) {
+    const m = String(iso ?? '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m ? WEEKDAYS[new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()] : '';
+  }
+
   /** Lê o documento de /nfprweb/NotaFiscalHtml. */
   function parseNote(doc) {
     const text = (root, sel) => root.querySelector(sel)?.textContent.trim() ?? '';
@@ -121,6 +129,7 @@
     normalizeType,
     parseDateBR,
     formatDateBR,
+    weekdayBR,
     parseNote,
   };
 })((globalThis.NFCe = globalThis.NFCe || {}));

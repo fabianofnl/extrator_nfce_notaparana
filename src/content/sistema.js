@@ -77,7 +77,7 @@
     setInput(FIELDS.date, nfce.formatDateBR(entry.date));
     setInput(FIELDS.number, entry.number);
     setInput(FIELDS.value, (entry.valueCents / 100).toFixed(2));
-    setInput(FIELDS.description, `NFC-e ${entry.number} · ${entry.store}`);
+    setInput(FIELDS.description, `NFC-e ${entry.number} · ${entry.store} · R$ ${money.formatBRL(entry.valueCents)}`);
   }
 
 
@@ -171,7 +171,9 @@
         ? `${pdfName(current)} anexado; confira e salve`
         : `sem ${pdfName(current)} na pasta: anexe manualmente e salve`}`;
     } else {
-      label.textContent = `${queue.length} na fila · PDFs ${withPdf}/${queue.length} · próxima: ${describe(queue[0] ?? { valueCents: 0 })}`;
+      const open = queue.filter((e) => e.filledAt);
+      label.textContent = `${queue.length} na fila · PDFs ${withPdf}/${queue.length} · próxima: ${describe(queue[0] ?? { valueCents: 0 })}` +
+        (open.length ? ` · ⚠ ${open.length} preenchida(s) sem concluir (Nº ${open.map((e) => e.number).join(', ')}): confira na listagem se foram salvas` : '');
     }
   }
 
@@ -191,6 +193,8 @@
       const file = pdfFiles.get(entry.number);
       if (file) attachPdf(file);
       current = { ...entry, attached: !!file };
+      // Marca na fila: se a página fechar antes do "Concluída", a pendência continua visível.
+      await settings.save({ queue: cfg.queue.map((e) => (e.url === entry.url ? { ...e, filledAt: new Date().toISOString() } : e)) });
     } catch (err) {
       setNotice(`Não foi possível preencher: ${err.message}`);
     } finally {
@@ -223,13 +227,17 @@
 
   async function onSkip() {
     const { queue } = await settings.load();
-    const { attached, ...entry } = current;
+    const { attached, filledAt, ...entry } = current;
     await settings.save({ queue: [...queue.filter((e) => e.url !== entry.url), entry] });
     current = null;
     render();
   }
 
   async function onDone() {
+    // O formulário ainda com o número da nota indica que o "Salvar" não foi dado (ou o sistema não limpou o campo).
+    const numberField = document.querySelector(`[id="${FIELDS.number}"]:is(.mat-mdc-input-element, .form-control)`);
+    if (numberField?.value === current.number &&
+        !confirm(`O formulário ainda mostra a nota ${current.number}: você clicou em Salvar no sistema?\n\nConcluir mesmo assim?`)) return;
     const { queue } = await settings.load();
     await settings.save({ queue: queue.filter((e) => e.url !== current.url) });
     pdfFiles.delete(current.number);

@@ -12,6 +12,7 @@ Todo o processamento é local: os dados ficam no armazenamento da própria exten
 
 - ✅ Seleção de várias NFC-e direto na lista "Minhas notas", inclusive de meses diferentes
 - ✅ Leitura dos itens de cada nota sem abrir abas
+- ✅ Dia da semana ao lado da data de cada nota no painel de diárias
 - ✅ Itens não alimentícios (limpeza, higiene, bebidas alcoólicas, brinquedos) desmarcados automaticamente, com palavras-chave configuráveis
 - ✅ Ajustes manuais lembrados pelo código do produto
 - ✅ Valor da diária = itens mantidos − desconto total da nota, com opção de retirar os centavos (truncando)
