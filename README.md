@@ -82,8 +82,8 @@ Abra o formulário **Reembolso de Diária**. Uma barra flutuante mostra a fila:
 
 1. **Salvar PDFs**: cada nota da fila é aberta numa aba e salva com a impressão do Firefox como `NFCe-<número>.pdf`. Salve todos na mesma pasta
 2. **Pasta dos PDFs**: escolha essa pasta (uma vez por sessão). A barra mostra quantas notas têm PDF
-3. **Preencher próxima**: preenche prioridade, descrição, data, número, tipo e valor, e anexa o PDF da nota
-4. Confira, clique em **Salvar** no sistema e depois em **Concluída** na barra (ou **Pular** para deixar a diária para depois)
+3. **Preencher próxima**: preenche prioridade, descrição (`NFC-e <número> · <estabelecimento> · R$ <valor>`), data, número, tipo e valor, e anexa o PDF da nota
+4. Confira, clique em **Salvar** no sistema e depois em **Concluída** na barra (ou **Pular** para deixar a diária para depois). Se o formulário ainda mostrar a nota, a barra pergunta se você salvou. Notas preenchidas e não concluídas ficam sinalizadas com ⚠ na barra
 
 ## ⚙️ Configurações
 
