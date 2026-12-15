@@ -268,7 +268,7 @@
       h('div', { class: 'card__head' },
         h('div', {},
           h('div', { class: 'card__title' }, note.store),
-          h('div', { class: 'muted' }, `Nº ${note.number} · ${nfce.formatDateBR(note.date)} · nota ${brl(note.grossCents)}`)),
+          h('div', { class: 'muted' }, `Nº ${note.number} · ${nfce.formatDateBR(note.date)} (${nfce.weekdayBR(note.date)}) · nota ${brl(note.grossCents)}`)),
         valueEl),
       h('div', { class: 'card__type' }, typeSelect, saveStoreBtn),
       breakdown,

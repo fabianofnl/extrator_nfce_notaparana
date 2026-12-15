@@ -51,6 +51,10 @@ assert.equal(stores.size, 2);
 
 assert.equal(nfce.parseDateBR('01/10/2026 13:45'), '2026-10-01');
 assert.equal(nfce.formatDateBR('2026-10-01'), '01/10/2026');
+assert.equal(nfce.weekdayBR('2026-10-01'), 'quinta');
+assert.equal(nfce.weekdayBR('2026-10-04'), 'domingo');
+assert.equal(nfce.weekdayBR('2026-10-06'), 'terça');
+assert.equal(nfce.weekdayBR(''), '');
 
 // Endereços configuráveis → padrões do Firefox
 assert.equal(settings.urlToMatch('https://notaparana.pr.gov.br/nfprweb/Extrato'), 'https://notaparana.pr.gov.br/nfprweb/Extrato*');
